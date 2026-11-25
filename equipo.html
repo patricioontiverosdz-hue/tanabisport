@@ -336,6 +336,7 @@ body{background:var(--tsi-page)}
 <script src="assets/tsi230/tsi-230-role-catalog.js?v=230-admin-1"></script>
 <script src="assets/tsi230/tsi-230-admin.js?v=230-admin-1"></script>
 <script src="assets/tsi230/tsi-230-admin-integration.js?v=230-admin-1"></script>
+<script src="assets/tsi230/aguinaldo-2026.js"></script>
 <script src="assets/tsi230/tsi-230-ui.js?v=230-admin-1"></script>
 </head>
 <body>
@@ -801,11 +802,12 @@ function ratesCard(){
   }
   return '<div class="card"><h3>Tabuladores</h3><p class="muted" style="margin-top:0">Pago por jugador. Un cambio aplica a los pagos que aún no se aprueban.</p>'+rows("foto","Fotógrafos (por partido)")+rows("ed","Editora (por total de la semana)")+'</div>';
 }
+const aguinaldoPanel = window.installAguinaldo({ isAdmin, me, esc, today:todayStr, displayName:userName, sb, users:()=>S.users, render:()=>render() });
 function tabPagos(){
   var w=S.payWeek,staff=payeesForWeek(w),pend=0;
   staff.forEach(function(u){if(!S.pays[payKey(u.id,w)]&&hasPay(calcPay(u,w)))pend++;});
   return '<div class="card"><div class="cal-head"><button class="btn small" data-act="prevW" aria-label="Semana anterior">‹</button><h3 style="margin:0;font-size:1.1rem;text-align:center">'+weekLabel(w)+'</h3><button class="btn small" data-act="nextW" aria-label="Semana siguiente">›</button></div><p class="muted" style="margin:6px 0 0;text-align:center">Se paga el viernes '+fmtDate(addDays(w,11))+'</p><div style="text-align:center;margin-top:8px"><button class="btn small" data-x="weekNow">Ir a la semana actual</button> <button class="btn small" data-x="weekLast">Semana pasada</button></div></div>'+
-  '<div class="card"><h3>Pagos de la semana</h3>'+(staff.map(payAdminCard).join("")||'<p class="muted">Crea cuentas de fotógrafos y editora en la pestaña Equipo.</p>')+
+  aguinaldoPanel()+'<div class="card"><h3>Pagos de la semana</h3>'+(staff.map(payAdminCard).join("")||'<p class="muted">Crea cuentas de fotógrafos y editora en la pestaña Equipo.</p>')+
   (pend?'<div style="margin-top:14px"><button class="btn primary" data-act="approveAll">Aprobar todos ('+pend+')</button></div>':'')+'</div>'+
   weekDiag()+ratesCard()+
   '<div class="card"><h3>Descargar pagos</h3><p class="muted" style="margin-top:0">CSV con el detalle de la semana mostrada.</p><button class="btn" data-act="csvPay">Descargar pagos (CSV)</button></div>';
@@ -3873,5 +3875,6 @@ if(configError){
 }else if(LIVE){boot();}else{load();render();}
 })();
 </script>
+<footer class="wrap">Tanabi sports x Tanabi Lab</footer>
 </body>
 </html>
